@@ -1,0 +1,27 @@
+# configs/gitleaks.toml
+# Shared gitleaks configuration for the organization.
+# Extends the default ruleset rather than replacing it.
+
+title = "Organization gitleaks config"
+
+# Inherit all default detectors
+[extend]
+useDefault = true
+
+# Org-wide allowlist — only add entries here that are safe across ALL repos.
+# Repo-specific allowlists should live in the repo's own .gitleaks.toml.
+[allowlist]
+description = "Organization-wide allowlist"
+
+paths = [
+  '''(.*?)(jpg|jpeg|png|gif|webp|svg|ico|pdf|zip|tar|gz)$''',
+  '''vendor/.*''',
+  '''node_modules/.*''',
+]
+
+regexes = [
+  # AWS-documented example key (used in tutorials)
+  '''AKIAIOSFODNN7EXAMPLE''',
+  # Stripe test keys (sk_test_/pk_test_ prefixes are public test credentials)
+  '''(sk|pk)_test_[A-Za-z0-9]{24,}''',
+]
